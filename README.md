@@ -1,49 +1,51 @@
-# ShotName（截图有名）
+# ShotName
 
-Mac 上的截图自动起名、自动归类。照常按快捷键截图，几秒后它就有了一个看得懂、搜得到的名字，并且躺在对应的分类文件夹里。全程在本机完成，截图不上传。
+**English** | [简体中文](README.zh-CN.md)
 
-> **English** — ShotName watches your macOS screenshots, reads each one with on-device OCR and a small local LLM, gives it a searchable name and files it into a category folder. Nothing leaves your Mac. Names and categories are Chinese by default; the prompt and categories live in `config.json`.
+Automatic naming and filing for Mac screenshots. Take a screenshot the way you always do; a few seconds later it has a readable, searchable name and sits in the right category folder. Everything runs on your Mac — screenshots are never uploaded.
 
-![演示：左边照常截图，右边的文件夹里自动出现起好名字、分好类的文件](docs/demo.gif)
+![Demo: screenshots taken on the left, named and categorized files appearing in the folder on the right](docs/demo.gif)
 
-演示里左边的窗口是虚构内容；右边的文件名和分类是工具当场生成的，没有改过。原本它们都会叫 `Screenshot 2026-12-04 at 9.50.07 PM.png`，堆在桌面上。
+The windows on the left are made-up content; the file names and categories on the right were generated live by the tool, unedited. Without it they would all be called `Screenshot 2026-12-04 at 9.50.07 PM.png` and pile up on the desktop.
 
-## 它做什么
+> **Language note.** Out of the box ShotName names and categorizes in **Chinese**: the prompt, the category names and the folder names in `config.json` are Chinese, and so are the tool's own log and installer messages. The prompt, categories and OCR languages are plain configuration, so you can translate them to get names in your language — but only the bundled Chinese configuration has been tested.
 
-- **自动起名**：读出截图里的文字，起一个「应用或网站-具体事情」格式的中文名。
-- **自动归类**：聊天记录、网页后台、工作系统、文档资料、票据支付、其他。分类和说明都能在 `config.json` 里改。
-- **截完直接粘贴**：新截图约 1 秒后自动进剪贴板，在任何窗口 Cmd+V 即可，多块屏幕时不用再拖浮动缩略图。
-- **菜单栏"最近截图"**：点一下列出最近 5 张，左键打开，右键在访达中显示，也可以直接拖进聊天窗口或文档。
-- **可撤销**：一条命令把所有归档过的截图放回原处、恢复原名。
-- **不上传**：文字识别用系统自带的 Vision，起名用本机运行的小模型，程序只访问 `127.0.0.1`。
+## What it does
 
-## 局限（先说清楚）
+- **Names screenshots**: reads the text in the image and gives it a name in the form `app or site - what it is about`.
+- **Files them by category**: chats (聊天记录), web consoles (网页后台), internal work systems (工作系统), documents (文档资料), payments and receipts (票据支付), other (其他). Categories and their descriptions are editable in `config.json`.
+- **Paste right after capturing**: a new screenshot is on the clipboard about a second later, so Cmd+V works in any window. With several displays you no longer have to drag the floating thumbnail across screens.
+- **"Recent screenshots" in the menu bar**: one click lists the latest 5. Click to open, right-click to reveal in Finder, or drag one straight into a chat window or a document.
+- **Undoable**: one command puts every filed screenshot back where it came from, under its original name.
+- **Nothing is uploaded**: text recognition uses the system's Vision framework, naming uses a small model running locally, and the tool only talks to `127.0.0.1`.
 
-- **没有文字的截图起不了名**。照片、图表这类图会原样进「未起名」文件夹。它靠的是识别文字，不是看图。
-- **名字偶尔不准**。用的是 4B 的小模型，认错应用名、分类偏向「其他」都会发生。提示词在 `config.json` 里，可以按自己的截图习惯调。
-- **只处理安装之后新截的图**，不会去动已有的截图。
-- 只在 Apple Silicon（M1 Max）、macOS 26 上实测过。
+## Limitations (up front)
 
-## 需要什么
+- **Screenshots without text cannot be named.** Photos and charts go to the "unnamed" folder (`未起名`) under their original name. The tool reads text; it does not look at the picture.
+- **Names are sometimes off.** It uses a small 4B model, so it can misread an app name or fall back to "other" too often. The prompt lives in `config.json` and can be tuned to your own screenshots.
+- **Only screenshots taken after installing are processed.** Existing ones are left alone.
+- Tested only on Apple Silicon (M1 Max) with macOS 26.
 
-- macOS 14 或更高，Apple Silicon。
-- Xcode 或 Swift 6 工具链（用来编译）。
-- [llama.cpp](https://github.com/ggml-org/llama.cpp)：`brew install llama.cpp`。
-- 模型文件约 2.4 GB；模型服务常驻内存约 3 GB。
+## Requirements
 
-## 安装
+- macOS 14 or later, Apple Silicon.
+- Xcode or a Swift 6 toolchain (to build).
+- [llama.cpp](https://github.com/ggml-org/llama.cpp): `brew install llama.cpp`.
+- About 2.4 GB for the model file; the model server keeps about 3 GB of memory resident.
+
+## Install
 
 ```sh
 brew install llama.cpp
 ```
 
-下载模型 [Spark-X2.5-4B 的 Q4_K_M 版本](https://huggingface.co/XHToken/Spark-X2.5-4B-GGUF)（Apache-2.0），放在哪里都行：
+Download the [Q4_K_M build of Spark-X2.5-4B](https://huggingface.co/XHToken/Spark-X2.5-4B-GGUF) (Apache-2.0) and put it anywhere:
 
 ```sh
 curl -L -o ~/Downloads/Spark-X2.5-4B-Q4_K_M.gguf https://huggingface.co/XHToken/Spark-X2.5-4B-GGUF/resolve/main/Spark-X2.5-4B-Q4_K_M.gguf
 ```
 
-然后：
+Then:
 
 ```sh
 git clone https://github.com/gaw008/ShotName.git
@@ -51,32 +53,32 @@ cd ShotName
 ./install.sh --model ~/Downloads/Spark-X2.5-4B-Q4_K_M.gguf
 ```
 
-`install.sh` 会做这些事，装之前请知悉：
+`install.sh` does the following — know this before you run it:
 
-1. 编译，并把 `shotname`、`shotname-menu` 拷到 `~/.local/bin`。
-2. 在 `~/Library/LaunchAgents` 装三个登录自启项：模型服务（`com.shotname.model`）、监听（`com.shotname.watch`）、菜单栏（`com.shotname.menu`）。
-3. **把系统截图的保存位置改到收件箱**（默认 `~/Pictures/截图收件箱`），并**关掉截图后右下角的浮动缩略图**，这样文件立刻落地、能马上进剪贴板。
+1. Builds the project and copies `shotname` and `shotname-menu` to `~/.local/bin`.
+2. Installs three login items in `~/Library/LaunchAgents`: the model server (`com.shotname.model`), the watcher (`com.shotname.watch`) and the menu bar app (`com.shotname.menu`).
+3. **Changes where macOS saves screenshots** to the inbox folder (default `~/Pictures/截图收件箱`) and **turns off the floating thumbnail** shown after a capture, so the file lands immediately and can go to the clipboard right away.
 
-装好后**不要移动或删除这个仓库文件夹**：自启项直接读这里的 `config.json`。模型文件同理。挪了位置就重新运行一次 `install.sh`。
+After installing, **do not move or delete this repository folder**: the login items read `config.json` from it. The same goes for the model file. If you move either, run `install.sh` again.
 
-想用别的模型也可以：任何 llama.cpp 能加载的 GGUF 都行，把路径传给 `--model`，并按需调整 `config.json` 里的 `requestOptions`。
+Other models work too: any GGUF that llama.cpp can load. Pass its path to `--model` and adjust `requestOptions` in `config.json` as needed.
 
-## 使用
+## Usage
 
-照常截图（Cmd+Shift+3 / 4 / 5）。之后：
+Take screenshots as usual (Cmd+Shift+3 / 4 / 5). Then:
 
-- 约 1 秒后截图已在剪贴板里。
-- 几秒后文件从收件箱移到 `~/Pictures/截图/分类/名字.png`。
-- 点菜单栏图标可以看到最近 5 张。
-- 运行情况看日志：`~/Library/Logs/shotname/watch.log`。
+- About a second later the screenshot is on the clipboard.
+- A few seconds later the file moves from the inbox to `~/Pictures/截图/<category>/<name>.png`.
+- Click the menu bar icon to see the latest 5.
+- To see what it is doing, read the log: `~/Library/Logs/shotname/watch.log`.
 
-## 调整
+## Customizing
 
-所有可调的东西都在 `config.json`（各段含义见文末「配置」）。改完重新运行一次 `./install.sh --model …` 即可生效，重复运行是安全的。
+Everything adjustable is in `config.json` (see "Configuration" at the end). After editing it, run `./install.sh --model …` again to apply the change. Running it repeatedly is safe.
 
-## 撤销与卸载
+## Undo and uninstall
 
-把归档过的截图全部放回原处并恢复原名（先停监听，否则放回去的文件会被再次归档）：
+Put every filed screenshot back where it was, under its original name (stop the watcher first, otherwise the restored files get filed again):
 
 ```sh
 launchctl bootout gui/$(id -u)/com.shotname.watch
@@ -86,112 +88,112 @@ launchctl bootout gui/$(id -u)/com.shotname.watch
 ~/.local/bin/shotname undo --config config.json
 ```
 
-卸载：
+Uninstall:
 
 ```sh
 ./uninstall.sh
 ```
 
-卸载会移除三个自启项和两个可执行文件，并把截图保存位置、浮动缩略图恢复为系统默认。已归档的截图、日志都留在原处不动。
+This removes the three login items and the two executables, and resets the screenshot location and the floating thumbnail to the macOS defaults. Filed screenshots and logs stay where they are.
 
 ---
 
-以下是各命令的行为细节，给想手动运行或参与开发的人看。
+The rest describes each command in detail, for people who want to run things by hand or contribute. The tool prints its messages in Chinese; the formats below describe their structure.
 
-## 手动运行
+## Running by hand
 
-三个命令加一个菜单栏程序：
+Three commands and a menu bar app:
 
-- `shotname dry-run`：只读试跑，生成对照报告，不改动任何源图片。
-- `shotname watch`：监听收件箱，把写完的截图改名并移入资料库。
-- `shotname undo`：把资料库里所有由本工具移动过的文件放回原路径、恢复原名。
-- `shotname-menu`：菜单栏"最近截图"。
+- `shotname dry-run`: read-only trial run that writes a comparison report and changes no source image.
+- `shotname watch`: watches the inbox, renames finished screenshots and moves them into the library.
+- `shotname undo`: puts every file this tool moved back at its original path, under its original name.
+- `shotname-menu`: the "recent screenshots" menu bar app.
 
-### 1. 启动本地模型服务
+### 1. Start the local model server
 
 ```sh
 llama-server -m ~/Downloads/Spark-X2.5-4B-Q4_K_M.gguf --port 18123 --host 127.0.0.1 -c 4096 -ngl 99
 ```
 
-`curl http://127.0.0.1:18123/health` 返回 `{"status":"ok"}` 即就绪（约 6 秒）。端口要与 `config.json` 里的 `naming.endpoint` 一致。`shotname` 本身不负责启停模型服务。
+It is ready when `curl http://127.0.0.1:18123/health` returns `{"status":"ok"}` (about 6 seconds). The port must match `naming.endpoint` in `config.json`. `shotname` itself does not start or stop the model server.
 
 ```sh
 swift build -c release
 ```
 
-### 2. 试跑（只读）
+### 2. Dry run (read-only)
 
-想先看看它会给你的截图起什么名字、又不想动任何文件，用这个：
+To see what names it would give your screenshots without touching any file:
 
 ```sh
 .build/release/shotname dry-run --config config.json --out reports/dry-run.html ~/Desktop/Screenshot*.png
 ```
 
-每处理完一张在终端打一行：起名成功为 `原文件名 → 建议名 [分类] 文字数 耗时秒`，起不了名为 `原文件名 ✗ 原因`。识别文字少于 `minRecognizedCharacters` 的图不请求模型，直接记为"文字太少"。起不了名（文字太少、图片读不了、模型给不出可用名字）只是报告里的一行，不中断整批；模型服务连不上、返回非 200 等环境错误会让整次试跑直接失败退出（退出码 1）。报告写出即退出码 0。结束后用浏览器打开报告。
+It prints one line per image: `<original name> → <suggested name> [<category>] <character count> <seconds>` when a name was produced, `<original name> ✗ <reason>` when not. Images with fewer recognized characters than `minRecognizedCharacters` are not sent to the model and are recorded as "too little text". An image that cannot be named (too little text, unreadable image, no usable answer from the model) is just one row in the report and does not stop the batch; environment errors such as an unreachable model server or a non-200 response abort the whole run (exit code 1). Once the report is written the exit code is 0. Open the report in a browser afterwards.
 
-`reports/` 里的报告内嵌截图缩略图，属于隐私数据，已被 `.gitignore` 排除。
+Reports in `reports/` embed thumbnails of your screenshots and are private data; the folder is excluded by `.gitignore`.
 
-### 3. 自动归档
+### 3. Automatic filing
 
-前置条件：
+Preconditions:
 
-- 模型服务已在运行（见第 1 节）。
-- 收件箱与资料库在同一个卷上。移动用原子重命名，跨卷会直接报错，不做复制再删除。
-- 收件箱文件夹已存在。
+- The model server is running (section 1).
+- The inbox and the library are on the same volume. Files are moved with an atomic rename; a cross-volume move fails outright instead of falling back to copy-and-delete.
+- The inbox folder exists.
 
 ```sh
 .build/release/shotname watch --config config.json
 ```
 
-启动时先处理收件箱里已有的文件，之后收件箱一有变化就再处理一遍。按 Ctrl-C（或发 SIGTERM）正常退出。
+On start it processes what is already in the inbox, then processes the inbox again whenever it changes. Ctrl-C (or SIGTERM) exits cleanly.
 
-- 只处理收件箱顶层、名字不以 `.` 开头、扩展名属于图片的普通文件；子文件夹、隐藏文件、录屏等一律不碰。
-- 最后修改时间距今不足 `settleSeconds` 秒的文件视为还在写入，稍后自动再看。
-- 新截图自动进剪贴板：每一遍处理在起名之前，若有新写完的截图，就把其中最后修改时间最新的一张放进系统剪贴板（图片本身，不是文件路径），输出 `已复制到剪贴板：文件名（截图后 X.X 秒）`。watch 启动时收件箱里已写完的文件不放；同一个文件只放一次（模型服务不可用而留在收件箱的不会反复放）。放剪贴板失败只输出一行 `错误：…`，文件照常起名归档。
-- 起了名：移到 `资料库/分类/名字.扩展名`（扩展名转小写），输出 `原文件名 → 分类/新名字`。
-- 起不了名：移到 `资料库/未起名/原文件名`，输出 `原文件名 → 未起名：原因`。
-- 绝不覆盖：目标已有同名文件时依次用 `名字 2`、`名字 3`……
-- 模型服务不可用：输出 `错误：…`，出错的文件和排在它后面的文件原样留在收件箱；watch 不退出、不自动重试，收件箱下次有变化（如再截一张图）时再处理。
-- 每个被移动的文件，原始绝对路径记在它自己的扩展属性 `com.shotname.original-path#S` 上，这是撤销的唯一依据；事后在资料库里手动改名、挪动都不影响撤销。
+- Only regular files at the top level of the inbox whose name does not start with `.` and whose extension is an image type are processed. Subfolders, hidden files, screen recordings and the like are never touched.
+- A file modified less than `settleSeconds` seconds ago is treated as still being written and is looked at again shortly.
+- New screenshots go to the clipboard: before naming, each pass puts the most recently modified newly finished screenshot on the system clipboard (the image itself, not a file path) and prints a line saying so. Files already finished when `watch` starts are not copied; a file is copied only once (a file left in the inbox because the model server was unavailable is not copied again). If copying fails, one error line is printed and the file is named and filed as usual.
+- Named: moved to `<library>/<category>/<name>.<extension>` (extension lowercased), printing `<original name> → <category>/<new name>`.
+- Not nameable: moved to `<library>/未起名/<original name>`, printing the reason.
+- Never overwrites: if the target name is taken it tries `<name> 2`, `<name> 3`, and so on.
+- Model server unavailable: an error line is printed, and the failing file and the files after it stay in the inbox untouched. `watch` does not exit and does not retry by itself; they are processed the next time the inbox changes (for example when you take another screenshot).
+- Each moved file carries its original absolute path in its own extended attribute `com.shotname.original-path#S`. That attribute is the only basis for undo; renaming or moving files inside the library afterwards does not break it.
 
-### 4. 撤销
+### 4. Undo
 
-**先停掉 watch**，否则放回收件箱的文件会被再次归档。
+**Stop `watch` first**, otherwise files put back into the inbox get filed again.
 
 ```sh
 .build/release/shotname undo --config config.json
 ```
 
-扫描资料库里所有带上述扩展属性的文件，放回原路径并去掉属性（原文件夹不存在就新建）。原路径已被别的文件占用的不覆盖，文件留在资料库、属性保留，输出里标明；腾出原路径后可再次撤销。末尾打印统计。撤销后留下的空分类文件夹不清理。
+It scans the library for every file carrying that extended attribute, moves it back to its original path and removes the attribute (creating the original folder if it no longer exists). If the original path is occupied by another file, nothing is overwritten: the file stays in the library with the attribute intact and the output says so; once the path is free you can run undo again. A summary is printed at the end. Empty category folders left behind are not removed.
 
-### 5. 菜单栏"最近截图"
+### 5. "Recent screenshots" in the menu bar
 
 ```sh
 .build/release/shotname-menu --config config.json
 ```
 
-菜单栏出现一个图标（不在 Dock 里），点开是一个小面板，列出最近 `menu.recentCount` 张截图：缩略图、名字（文件名去掉扩展名）、分类和时间。还在收件箱、尚未归档的显示为"待归档"。
+An icon appears in the menu bar (not in the Dock). Clicking it opens a small panel listing the latest `menu.recentCount` screenshots: thumbnail, name (file name without extension), category and time. Screenshots still in the inbox, not yet filed, are marked 待归档 (pending).
 
-- 左键点一下：用系统默认应用打开。
-- 右键：菜单里选"在访达中显示"。
-- 拖到别的应用（聊天窗口、访达、文档）：拖出去的是文件本身。只允许"复制"，拖进访达得到的是副本，资料库里的原文件不动。
-- 没有截图时显示"还没有截图"；读文件夹出错时面板里直接显示错误。底部"退出"结束程序，下次登录再自动启动。
+- Click: opens it with the default app.
+- Right-click: a menu with 在访达中显示 (Show in Finder).
+- Drag to another app (a chat window, Finder, a document): what you drag out is the file itself. Only "copy" is allowed, so dropping into Finder gives you a copy and the original stays in the library.
+- With no screenshots the panel says so; if reading the folders fails, the error is shown in the panel. 退出 (Quit) at the bottom ends the app until the next login.
 
-它只读文件夹、不改动任何文件，也不接管监听（归档仍由 `shotname watch` 负责），两者互不依赖。数据现读：收件箱顶层，加上资料库下一层各分类文件夹里的图片（判定规则与归档相同），按最后修改时间从新到旧取前几张；资料库根目录顶层的文件、分类文件夹里更深层的文件不算。资料库还不存在时视为空。面板打开时立即读一次，开着时每 `menu.refreshSeconds` 秒重读，所以刚截的图归档改名后列表会跟着换成新路径；面板关着时不读。
+It only reads folders — it changes no files and does not take over watching (filing is still done by `shotname watch`); the two are independent. Data is read fresh each time: the top level of the inbox plus the images one level down in the library's category folders (same rule as filing for what counts as an image), newest first by modification time. Files at the top level of the library root and files deeper inside category folders are not included. A library that does not exist yet counts as empty. The panel reads once when opened and re-reads every `menu.refreshSeconds` seconds while open, so a screenshot that gets named and filed switches to its new path in the list; nothing is read while the panel is closed.
 
-普通可执行文件即可显示菜单栏图标，不需要打包成 `.app`。
+A plain executable is enough to show a menu bar icon; no `.app` bundle is needed.
 
-## 配置
+## Configuration
 
-`config.json` 分四段：
+`config.json` has four sections:
 
-- `naming`（模型地址、模型名、提示词、分类清单、请求参数、识别语言、最少识别字数、长度上限）交给起名。提示词里的 `{{ocr_text}}` 会被识别出的文字替换，`{{categories}}` 会被替换为分类清单，每行 `- 名称：说明`。`categories` 里每项的 `name` 和 `description` 写在一起；模型只能从各 `name` 里选分类（由输出 schema 的 enum 约束），名字长度由 schema 的 `maxLength`（取 `maxNameLength`）约束。
-- `filing`：`inbox` 收件箱、`libraryRoot` 资料库根目录（都支持 `~`）、`unnamedFolder` 起不了名的子文件夹名、`settleSeconds` 视为写完前需静置的秒数。收件箱和资料库要在同一个卷上；别放进 iCloud 同步的文件夹（桌面、文稿）。
-- `report`（缩略图宽度）只给试跑报告用。
-- `menu` 只给菜单栏程序用：`recentCount` 列出的张数、`thumbnailSize` 缩略图最大边长（点）、`panelWidth` 面板宽度（点）、`refreshSeconds` 面板开着时的重读间隔（秒）。
+- `naming` (model endpoint, model name, prompt, category list, request options, OCR languages, minimum recognized characters, name length limit) is used for naming. In the prompt, `{{ocr_text}}` is replaced with the recognized text and `{{categories}}` with the category list, one `- name: description` line each. Each entry in `categories` holds its `name` and `description` together; the model can only pick a category from those `name`s (enforced by an enum in the output schema), and the name length is enforced by the schema's `maxLength` (taken from `maxNameLength`).
+- `filing`: `inbox`, `libraryRoot` (both accept `~`), `unnamedFolder` (subfolder for screenshots that could not be named) and `settleSeconds` (how long a file must sit untouched before it counts as finished). The inbox and the library must be on the same volume; keep them out of iCloud-synced folders (Desktop, Documents).
+- `report` (thumbnail width) is only used by the dry-run report.
+- `menu` is only used by the menu bar app: `recentCount` (how many to list), `thumbnailSize` (longest thumbnail edge, in points), `panelWidth` (points) and `refreshSeconds` (re-read interval while the panel is open).
 
-`requestOptions` 里的 `reasoning_format: "none"` 和 `chat_template_kwargs.enable_thinking: false` 都需要：前者防止 llama-server 把模型自写的思考标签之后的输出归入不受 schema 约束的 `reasoning_content`；去掉后者时 llama-server 对带 schema 的请求返回 HTTP 400。
+Both `reasoning_format: "none"` and `chat_template_kwargs.enable_thinking: false` in `requestOptions` are required: the former stops llama-server from routing everything after the model's self-written thinking tags into `reasoning_content`, which the schema does not constrain; without the latter, llama-server answers schema-constrained requests with HTTP 400.
 
-## 许可证
+## License
 
 [MIT](LICENSE)
