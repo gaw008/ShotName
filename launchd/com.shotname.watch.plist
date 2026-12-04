@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ShotName 的监听程序：盯着收件箱，给新截图改名并移入分类文件夹。由 install.sh 渲染安装。
+     收件箱、资料库、分类都在仓库的 config.json 里，改完配置后重启本服务生效。 -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.shotname.watch</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__BIN__/shotname</string>
+        <string>watch</string>
+        <string>--config</string>
+        <string>__CONFIG__</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>__LOGS__/watch.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOGS__/watch.log</string>
+</dict>
+</plist>

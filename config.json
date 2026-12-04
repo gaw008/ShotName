@@ -1,0 +1,63 @@
+{
+  "naming": {
+    "endpoint": "http://127.0.0.1:18123",
+    "model": "Spark-X2.5-4B-Q4_K_M",
+    "prompt": "下面是一张屏幕截图里识别出的文字。请起一个方便日后搜索的中文文件名，格式为「应用或网站-具体事情」：具体事情用中文概括这张截图在讲什么，并带上最独特的一条信息（人名、金额、日期或编号）。应用或网站认不出来就省略那一段。不要出现“对方”“客服”“网站”这类泛称，不要重复同一个词，忽略键盘字母和系统提示语。不超过20个字，不带扩展名。\n再从下面的分类里选最合适的一个：\n{{categories}}\n\n截图文字：\n{{ocr_text}}",
+    "categories": [
+      {
+        "name": "聊天记录",
+        "description": "微信、短信、在线客服等对话"
+      },
+      {
+        "name": "网页后台",
+        "description": "第三方平台的控制台或管理页面，如云服务器、搜索引擎站长工具、开放平台、开发者后台"
+      },
+      {
+        "name": "工作系统",
+        "description": "企业内部的业务系统，如生产管理、订单、库存、物流报表"
+      },
+      {
+        "name": "文档资料",
+        "description": "文章、通知书、说明、表格等阅读材料"
+      },
+      {
+        "name": "票据支付",
+        "description": "转账、付款、账单、收据"
+      },
+      {
+        "name": "其他",
+        "description": "以上都不合适的，如电脑设置、软件界面"
+      }
+    ],
+    "requestOptions": {
+      "temperature": 0,
+      "max_tokens": 200,
+      "reasoning_format": "none",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "ocrLanguages": [
+      "zh-Hans",
+      "en-US"
+    ],
+    "minRecognizedCharacters": 20,
+    "maxOCRCharacters": 1500,
+    "maxNameLength": 30
+  },
+  "filing": {
+    "inbox": "~/Pictures/截图收件箱",
+    "libraryRoot": "~/Pictures/截图",
+    "unnamedFolder": "未起名",
+    "settleSeconds": 1
+  },
+  "report": {
+    "thumbnailWidth": 320
+  },
+  "menu": {
+    "recentCount": 5,
+    "thumbnailSize": 48,
+    "panelWidth": 320,
+    "refreshSeconds": 1
+  }
+}

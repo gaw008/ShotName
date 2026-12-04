@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ShotName 的菜单栏"最近截图"：只展示，不负责监听（监听是 com.shotname.watch）。由 install.sh 渲染安装。
+     不设 KeepAlive：在面板里点"退出"后应当保持退出，下次登录再启动。 -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.shotname.menu</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__BIN__/shotname-menu</string>
+        <string>--config</string>
+        <string>__CONFIG__</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>__LOGS__/menu.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOGS__/menu.log</string>
+</dict>
+</plist>
