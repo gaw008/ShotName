@@ -4,11 +4,11 @@
 
 Automatic naming and filing for Mac screenshots. Take a screenshot the way you always do; a few seconds later it has a readable, searchable name and sits in the right category folder. Everything runs on your Mac — screenshots are never uploaded.
 
-![Demo: screenshots taken on the left, named and categorized files appearing in the folder on the right](docs/demo.gif)
+![Demo: screenshots taken on the left, named and categorized files appearing in the folder on the right](docs/demo.en.gif)
 
 The windows on the left are made-up content; the file names and categories on the right were generated live by the tool, unedited. Without it they would all be called `Screenshot 2026-12-04 at 9.50.07 PM.png` and pile up on the desktop.
 
-> **Language note.** Out of the box ShotName names and categorizes in **Chinese**: the prompt, the category names and the folder names in `config.json` are Chinese, and so are the tool's own log and installer messages. The prompt, categories and OCR languages are plain configuration, so you can translate them to get names in your language — but only the bundled Chinese configuration has been tested.
+> **Language note.** ShotName was built for Chinese first: the default `config.json` names and categorizes in **Chinese**, and the tool's own log and installer messages are Chinese. For English names, use the bundled English configuration before installing: `cp config.en.json config.json`. The demo above was recorded with it. The Chinese configuration is the one in daily use; the English one has only been tried on a handful of screenshots, so expect to tune its prompt.
 
 ## What it does
 
@@ -191,6 +191,8 @@ A plain executable is enough to show a menu bar icon; no `.app` bundle is needed
 - `filing`: `inbox`, `libraryRoot` (both accept `~`), `unnamedFolder` (subfolder for screenshots that could not be named) and `settleSeconds` (how long a file must sit untouched before it counts as finished). The inbox and the library must be on the same volume; keep them out of iCloud-synced folders (Desktop, Documents).
 - `report` (thumbnail width) is only used by the dry-run report.
 - `menu` is only used by the menu bar app: `recentCount` (how many to list), `thumbnailSize` (longest thumbnail edge, in points), `panelWidth` (points) and `refreshSeconds` (re-read interval while the panel is open).
+
+`config.en.json` is the same configuration in English: English prompt, English category names and English folder names (`~/Pictures/Screenshots Inbox`, `~/Pictures/Screenshots`, `Unnamed`). The tool only ever reads the file you pass with `--config`; the installer uses `config.json`.
 
 Both `reasoning_format: "none"` and `chat_template_kwargs.enable_thinking: false` in `requestOptions` are required: the former stops llama-server from routing everything after the model's self-written thinking tags into `reasoning_content`, which the schema does not constrain; without the latter, llama-server answers schema-constrained requests with HTTP 400.
 

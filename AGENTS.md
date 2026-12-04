@@ -14,7 +14,8 @@ macOS 截图自动归档工具。用户照常用系统快捷键截图，工具�
 - `Sources/shotname`：命令行，`dry-run` / `watch` / `undo`。
 - `Sources/shotname-menu`：菜单栏"最近截图"。只负责展示，不接管监听。
 - `install.sh` / `uninstall.sh` / `launchd/`：安装成登录自启的三个服务。
-- `config.json`：所有可调的东西。安装后的服务直接读仓库里的这一份。
+- `config.json`：所有可调的东西。安装后的服务直接读仓库里的这一份。`config.en.json` 是它的英文版示例（英文提示词、分类、文件夹名），两份的键必须保持一致。
+- `docs/demo.gif` / `docs/demo.en.gif`：中、英文 README 用的演示动图，都是用虚构内容在临时目录里录的。
 
 ## 设计决定（不要推翻，有异议先提出来）
 

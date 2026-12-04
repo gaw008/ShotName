@@ -1,0 +1,63 @@
+{
+  "naming": {
+    "endpoint": "http://127.0.0.1:18123",
+    "model": "Spark-X2.5-4B-Q4_K_M",
+    "prompt": "Below is the text recognized from a screenshot. Give it a descriptive English file name that will be easy to search for later, in the form \"App or site - what it is about\", for example \"Slack - Q3 budget review with Dana\". The second part must say what the screenshot is about in 3 to 6 words and include its single most distinctive detail (a person's name, an amount, a date or an ID). If you cannot tell the app or site, leave that part out. Do not use generic words such as \"user\", \"support\" or \"website\", do not repeat a word, and ignore keyboard letters and system prompts. No file extension.\nThen pick the best-fitting category from this list:\n{{categories}}\n\nScreenshot text:\n{{ocr_text}}",
+    "categories": [
+      {
+        "name": "Chats",
+        "description": "conversations in messaging apps, SMS or live support"
+      },
+      {
+        "name": "Web Consoles",
+        "description": "dashboards and admin pages of third-party platforms, such as cloud servers, search consoles, developer portals"
+      },
+      {
+        "name": "Work Systems",
+        "description": "internal business systems, such as production, orders, inventory, logistics reports"
+      },
+      {
+        "name": "Documents",
+        "description": "articles, notices, guides, spreadsheets and other reading material"
+      },
+      {
+        "name": "Payments",
+        "description": "transfers, payments, bills, receipts"
+      },
+      {
+        "name": "Other",
+        "description": "anything that fits none of the above, such as system settings or app interfaces"
+      }
+    ],
+    "requestOptions": {
+      "temperature": 0,
+      "max_tokens": 200,
+      "reasoning_format": "none",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "ocrLanguages": [
+      "en-US",
+      "zh-Hans"
+    ],
+    "minRecognizedCharacters": 20,
+    "maxOCRCharacters": 1500,
+    "maxNameLength": 60
+  },
+  "filing": {
+    "inbox": "~/Pictures/Screenshots Inbox",
+    "libraryRoot": "~/Pictures/Screenshots",
+    "unnamedFolder": "Unnamed",
+    "settleSeconds": 1
+  },
+  "report": {
+    "thumbnailWidth": 320
+  },
+  "menu": {
+    "recentCount": 5,
+    "thumbnailSize": 48,
+    "panelWidth": 320,
+    "refreshSeconds": 1
+  }
+}

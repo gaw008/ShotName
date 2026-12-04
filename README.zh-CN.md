@@ -190,6 +190,8 @@ swift build -c release
 - `report`（缩略图宽度）只给试跑报告用。
 - `menu` 只给菜单栏程序用：`recentCount` 列出的张数、`thumbnailSize` 缩略图最大边长（点）、`panelWidth` 面板宽度（点）、`refreshSeconds` 面板开着时的重读间隔（秒）。
 
+`config.en.json` 是同一份配置的英文版：英文提示词、英文分类名和英文文件夹名（`~/Pictures/Screenshots Inbox`、`~/Pictures/Screenshots`、`Unnamed`）。想起英文名，安装前执行 `cp config.en.json config.json`。程序只读 `--config` 指定的那个文件，安装脚本用的是 `config.json`。英文配置只在少量截图上试过。
+
 `requestOptions` 里的 `reasoning_format: "none"` 和 `chat_template_kwargs.enable_thinking: false` 都需要：前者防止 llama-server 把模型自写的思考标签之后的输出归入不受 schema 约束的 `reasoning_content`；去掉后者时 llama-server 对带 schema 的请求返回 HTTP 400。
 
 ## 许可证
