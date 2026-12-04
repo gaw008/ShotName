@@ -4,24 +4,9 @@ Mac 上的截图自动起名、自动归类。照常按快捷键截图，几秒�
 
 > **English** — ShotName watches your macOS screenshots, reads each one with on-device OCR and a small local LLM, gives it a searchable name and files it into a category folder. Nothing leaves your Mac. Names and categories are Chinese by default; the prompt and categories live in `config.json`.
 
-截图之前（都堆在桌面，认不出哪张是哪张）：
+![演示：左边照常截图，右边的文件夹里自动出现起好名字、分好类的文件](docs/demo.gif)
 
-```
-~/Desktop/
-├── Screenshot 2026-12-04 at 10.21.33.png
-├── Screenshot 2026-12-04 at 10.22.07.png
-└── Screenshot 2026-12-04 at 10.25.48.png
-```
-
-用了之后（文件名为示意）：
-
-```
-~/Pictures/截图/
-├── 聊天记录/微信-和房东确认周六看房.png
-├── 网页后台/阿里云-服务器续费账单.png
-├── 票据支付/支付宝-转账给张三200元.png
-└── 未起名/Screenshot 2026-12-04 at 10.25.48.png
-```
+演示里左边的窗口是虚构内容；右边的文件名和分类是工具当场生成的，没有改过。原本它们都会叫 `Screenshot 2026-12-04 at 9.50.07 PM.png`，堆在桌面上。
 
 ## 它做什么
 
